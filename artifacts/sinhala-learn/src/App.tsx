@@ -15,6 +15,7 @@ function Router() {
     <Switch>
       <Route path="/" component={HomePage} />
       <Route path="/translator" component={TranslatorPage} />
+      <Route path="/learning" component={LearningPage} />
       <Route path="/vowels" component={VowelsPage} />
       <Route path="/consonants" component={ConsonantsPage} />
       <Route path="/phrases" component={PhrasesPage} />
