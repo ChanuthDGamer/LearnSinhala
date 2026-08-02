@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Sinhala Language Learning App"
+description = "An interactive Sinhala language learning app for beginners. Covers the Sinhala alphabet (vowels and consonants), basic phrases, numbers, and vocabulary with flashcards and quizzes to test knowledge."
+version = "1.0.0"
+id = "artifacts/sinhala-learn"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24379
+
+[services.development]
+run = "pnpm --filter @workspace/sinhala-learn run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sinhala-learn", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/sinhala-learn/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24379"
+BASE_PATH = "/"
