@@ -39,6 +39,7 @@ export function HomePage() {
               </div>
             )}
           </div>
+          <p className="text-xl text-primary font-medium mb-1">ආයුබෝවන්</p>
           <p className="text-muted-foreground text-sm">{today}</p>
         </header>
 
