@@ -7,11 +7,13 @@ import { PhrasesPage } from '@/pages/Phrases';
 import { NumbersPage } from '@/pages/Numbers';
 import { FlashcardsPage } from '@/pages/Flashcards';
 import { QuizPage } from '@/pages/Quiz';
+import { TranslatorPage } from '@/pages/Translator';
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={HomePage} />
+      <Route path="/translator" component={TranslatorPage} />
       <Route path="/vowels" component={VowelsPage} />
       <Route path="/consonants" component={ConsonantsPage} />
       <Route path="/phrases" component={PhrasesPage} />

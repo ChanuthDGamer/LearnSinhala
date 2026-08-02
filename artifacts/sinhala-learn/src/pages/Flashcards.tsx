@@ -1,29 +1,40 @@
 import { useState, useEffect } from "react";
 import { PageWrapper } from "@/components/PageWrapper";
 import { vowels, consonants, phrases, numbers, FlashcardItem } from "@/data/sinhala";
+import { allVocabulary, VocabItem } from "@/data/vocabulary";
 import { useLearnState } from "@/hooks/use-learn-state";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, RotateCcw, ThumbsUp, HelpCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type DeckType = "all" | "vowels" | "consonants" | "phrases" | "numbers";
+type DeckType = "all" | "vocabulary" | "vowels" | "consonants" | "phrases" | "numbers";
+
+// Adapt VocabItem to a card shape usable in the flashcard
+type AnyCard = (FlashcardItem & { category?: string }) | (VocabItem & { type: "vocabulary" });
+
+function toCard(item: FlashcardItem | VocabItem): AnyCard {
+  if ("type" in item && item.type !== "vocabulary") return item as FlashcardItem;
+  const v = item as VocabItem;
+  return { ...v, type: "vocabulary" as const };
+}
 
 export function FlashcardsPage() {
   const { state, toggleLearned } = useLearnState();
-  const [activeDeck, setActiveDeck] = useState<DeckType>("all");
+  const [activeDeck, setActiveDeck] = useState<DeckType>("vocabulary");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
 
-  // We want to randomize the deck only once when selected to prevent reshuffling on re-renders
-  const [shuffledDecks, setShuffledDecks] = useState<{ [key in DeckType]: FlashcardItem[] } | null>(null);
+  const [shuffledDecks, setShuffledDecks] = useState<{ [key in DeckType]: AnyCard[] } | null>(null);
 
   useEffect(() => {
+    const vocabCards = allVocabulary.map(toCard);
     setShuffledDecks({
-      all: [...vowels, ...consonants, ...phrases, ...numbers].sort(() => 0.5 - Math.random()),
-      vowels: [...vowels].sort(() => 0.5 - Math.random()),
-      consonants: [...consonants].sort(() => 0.5 - Math.random()),
-      phrases: [...phrases].sort(() => 0.5 - Math.random()),
-      numbers: [...numbers].sort(() => 0.5 - Math.random()),
+      all: [...vocabCards, ...vowels, ...consonants, ...phrases, ...numbers].sort(() => 0.5 - Math.random()) as AnyCard[],
+      vocabulary: [...vocabCards].sort(() => 0.5 - Math.random()),
+      vowels: [...vowels].sort(() => 0.5 - Math.random()) as AnyCard[],
+      consonants: [...consonants].sort(() => 0.5 - Math.random()) as AnyCard[],
+      phrases: [...phrases].sort(() => 0.5 - Math.random()) as AnyCard[],
+      numbers: [...numbers].sort(() => 0.5 - Math.random()) as AnyCard[],
     });
   }, []);
 
@@ -34,18 +45,18 @@ export function FlashcardsPage() {
 
   const currentCard = currentCards[currentIndex];
 
-  // Helper to determine the state key for toggleLearned
   const getStateKey = (type: string) => {
     switch (type) {
       case "vowel": return "learnedVowels";
       case "consonant": return "learnedConsonants";
       case "phrase": return "learnedPhrases";
       case "number": return "learnedNumbers";
-      default: return "learnedVowels";
+      default: return "learnedPhrases";
     }
   };
 
-  const isCardLearned = (card: FlashcardItem) => {
+  const isCardLearned = (card: AnyCard) => {
+    if (card.type === "vocabulary") return false;
     const key = getStateKey(card.type) as keyof Omit<typeof state, 'quizScores' | 'streak' | 'lastActiveDate'>;
     return (state[key] as string[]).includes(card.id);
   };
@@ -65,9 +76,11 @@ export function FlashcardsPage() {
   };
 
   const markLearned = (learned: boolean) => {
-    const currentlyLearned = isCardLearned(currentCard);
-    if (learned !== currentlyLearned) {
-      toggleLearned(getStateKey(currentCard.type) as any, currentCard.id);
+    if (currentCard.type !== "vocabulary") {
+      const currentlyLearned = isCardLearned(currentCard);
+      if (learned !== currentlyLearned) {
+        toggleLearned(getStateKey(currentCard.type) as any, currentCard.id);
+      }
     }
     handleNext();
   };
@@ -78,25 +91,36 @@ export function FlashcardsPage() {
     setIsFlipped(false);
   };
 
+  const deckLabels: Record<DeckType, string> = {
+    all: "All",
+    vocabulary: "Vocabulary",
+    vowels: "Vowels",
+    consonants: "Consonants",
+    phrases: "Phrases",
+    numbers: "Numbers",
+  };
+
+  const cardLabel = currentCard.type === "vocabulary"
+    ? (currentCard as VocabItem & { type: "vocabulary" }).category
+    : currentCard.type;
+
   return (
     <PageWrapper className="flex flex-col h-full max-h-[90vh] md:max-h-none">
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-foreground mb-4">Practice Flashcards</h1>
-        
-        {/* Deck Selector */}
         <div className="flex flex-wrap gap-2">
-          {(["all", "vowels", "consonants", "phrases", "numbers"] as DeckType[]).map((deck) => (
+          {(Object.keys(deckLabels) as DeckType[]).map((deck) => (
             <button
               key={deck}
               onClick={() => changeDeck(deck)}
               className={cn(
-                "px-4 py-2 rounded-full text-sm font-medium transition-colors capitalize",
+                "px-4 py-2 rounded-full text-sm font-medium transition-colors",
                 activeDeck === deck
                   ? "bg-primary text-primary-foreground"
-                  : "bg-card text-foreground hover:bg-accent"
+                  : "bg-card text-foreground hover:bg-accent border border-border"
               )}
             >
-              {deck}
+              {deckLabels[deck]}
             </button>
           ))}
         </div>
@@ -104,7 +128,6 @@ export function FlashcardsPage() {
 
       <div className="flex-1 flex flex-col items-center justify-center py-8">
         <div className="w-full max-w-md perspective-1000 relative">
-          
           <AnimatePresence mode="wait">
             <motion.div
               key={`${activeDeck}-${currentIndex}-${isFlipped}`}
@@ -121,10 +144,10 @@ export function FlashcardsPage() {
             >
               {!isFlipped ? (
                 <>
-                  <div className="text-sm font-medium uppercase tracking-wider text-muted-foreground mb-4">
-                    {currentCard.type}
+                  <div className="text-sm font-medium uppercase tracking-wider text-muted-foreground mb-4 capitalize">
+                    {cardLabel}
                   </div>
-                  <div className="sinhala-text text-8xl font-bold leading-tight">
+                  <div className="sinhala-text text-7xl font-bold leading-tight">
                     {currentCard.sinhala}
                   </div>
                   <div className="absolute bottom-6 flex items-center gap-2 text-muted-foreground text-sm">
@@ -133,15 +156,15 @@ export function FlashcardsPage() {
                 </>
               ) : (
                 <>
-                  <div className="text-4xl font-bold mb-4">{currentCard.english}</div>
-                  <div className="text-2xl opacity-90 italic">{currentCard.romanization}</div>
-                  <div className="sinhala-text text-3xl mt-6 opacity-80">{currentCard.sinhala}</div>
+                  <div className="text-3xl font-bold mb-3 capitalize">{currentCard.english}</div>
+                  <div className="text-xl opacity-90 italic">{currentCard.romanization}</div>
+                  <div className="sinhala-text text-3xl mt-4 opacity-80">{currentCard.sinhala}</div>
                 </>
               )}
             </motion.div>
           </AnimatePresence>
 
-          <div className="flex items-center justify-between mt-8 w-full max-w-sm">
+          <div className="flex items-center justify-between mt-8 w-full max-w-sm mx-auto">
             <button
               onClick={() => markLearned(false)}
               className="flex items-center gap-2 px-5 py-3 rounded-full bg-card hover:bg-red-50 hover:text-red-600 transition-colors shadow-sm font-medium border border-border"
@@ -149,21 +172,15 @@ export function FlashcardsPage() {
               <HelpCircle className="w-5 h-5" />
               <span className="hidden sm:inline">Need Practice</span>
             </button>
-            
+
             <div className="flex items-center gap-2">
-              <button
-                onClick={handlePrev}
-                className="p-3 rounded-full bg-card hover:bg-accent transition-colors shadow-sm border border-border"
-              >
+              <button onClick={handlePrev} className="p-3 rounded-full bg-card hover:bg-accent transition-colors shadow-sm border border-border">
                 <ChevronLeft className="w-5 h-5" />
               </button>
-              <div className="text-muted-foreground font-medium text-sm w-12 text-center">
+              <div className="text-muted-foreground font-medium text-sm w-16 text-center">
                 {currentIndex + 1} / {currentCards.length}
               </div>
-              <button
-                onClick={handleNext}
-                className="p-3 rounded-full bg-card hover:bg-accent transition-colors shadow-sm border border-border"
-              >
+              <button onClick={handleNext} className="p-3 rounded-full bg-card hover:bg-accent transition-colors shadow-sm border border-border">
                 <ChevronRight className="w-5 h-5" />
               </button>
             </div>
@@ -176,7 +193,6 @@ export function FlashcardsPage() {
               <ThumbsUp className="w-5 h-5" />
             </button>
           </div>
-
         </div>
       </div>
     </PageWrapper>

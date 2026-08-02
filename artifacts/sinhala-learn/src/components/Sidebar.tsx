@@ -1,9 +1,10 @@
 import { Link, useLocation } from "wouter";
-import { Home, BookA, CaseSensitive, MessageCircle, Hash, Layers, Trophy } from "lucide-react";
+import { Home, BookA, CaseSensitive, MessageCircle, Hash, Layers, Trophy, Languages } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { href: "/", label: "Home", icon: Home },
+  { href: "/translator", label: "Translator", icon: Languages },
   { href: "/vowels", label: "Vowels", icon: BookA },
   { href: "/consonants", label: "Consonants", icon: CaseSensitive },
   { href: "/phrases", label: "Phrases", icon: MessageCircle },

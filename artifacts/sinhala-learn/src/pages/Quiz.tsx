@@ -1,40 +1,47 @@
 import { useState, useEffect } from "react";
 import { PageWrapper } from "@/components/PageWrapper";
 import { allItems } from "@/data/sinhala";
+import { allVocabulary, VocabItem } from "@/data/vocabulary";
 import { useLearnState } from "@/hooks/use-learn-state";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, XCircle, Trophy, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+// Unified quiz item shape
+type QuizItem = {
+  id: string;
+  sinhala: string;
+  romanization: string;
+  english: string;
+};
+
 type Question = {
-  item: typeof allItems[0];
-  options: typeof allItems;
+  item: QuizItem;
+  options: QuizItem[];
   type: "meaning" | "romanization";
 };
 
 const QUIZ_LENGTH = 10;
 
+// Combine sinhala data items and vocabulary into one pool
+const quizPool: QuizItem[] = [
+  ...allItems.map(i => ({ id: i.id, sinhala: i.sinhala, romanization: i.romanization, english: i.english })),
+  ...allVocabulary.map(v => ({ id: v.id, sinhala: v.sinhala, romanization: v.romanization, english: v.english })),
+];
+
 function generateQuiz(): Question[] {
-  const shuffled = [...allItems].sort(() => 0.5 - Math.random());
+  const shuffled = [...quizPool].sort(() => 0.5 - Math.random());
   const selected = shuffled.slice(0, QUIZ_LENGTH);
 
   return selected.map((item) => {
     const type = Math.random() > 0.5 ? "meaning" : "romanization";
-    
-    // Pick 3 wrong options of the same type if possible
-    const sameTypeItems = allItems.filter(i => i.type === item.type && i.id !== item.id);
-    const wrongOptions = sameTypeItems.sort(() => 0.5 - Math.random()).slice(0, 3);
-    
-    // If we don't have enough same type, just use random
-    while (wrongOptions.length < 3) {
-      const randomItem = allItems[Math.floor(Math.random() * allItems.length)];
-      if (!wrongOptions.includes(randomItem) && randomItem.id !== item.id) {
-        wrongOptions.push(randomItem);
-      }
-    }
+
+    const wrongOptions = quizPool
+      .filter(i => i.id !== item.id)
+      .sort(() => 0.5 - Math.random())
+      .slice(0, 3);
 
     const options = [item, ...wrongOptions].sort(() => 0.5 - Math.random());
-
     return { item, options, type };
   });
 }
