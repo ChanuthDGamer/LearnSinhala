@@ -8,6 +8,7 @@ import { NumbersPage } from '@/pages/Numbers';
 import { FlashcardsPage } from '@/pages/Flashcards';
 import { QuizPage } from '@/pages/Quiz';
 import { TranslatorPage } from '@/pages/Translator';
+import { LearningPage } from '@/pages/Learning';
 
 function Router() {
   return (
