@@ -19,7 +19,7 @@ export function Sidebar() {
       <aside className="hidden md:flex flex-col w-64 bg-card border-r border-border h-screen sticky top-0 shrink-0">
         <div className="p-6">
           <h1 className="text-2xl font-bold text-primary flex items-center gap-2">
-            <span className="text-3xl">🌴</span>
+            <img src="/elephant-icon.png" alt="LearnSinhala" className="w-9 h-9 object-contain" />
             LearnSinhala
           </h1>
         </div>

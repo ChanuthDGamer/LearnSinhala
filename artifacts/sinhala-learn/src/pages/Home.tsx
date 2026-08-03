@@ -31,7 +31,8 @@ export function HomePage() {
         {/* Brand header */}
         <div className="text-center">
           <span className="text-2xl font-bold text-primary tracking-tight">
-            🌏 LearnSinhala
+            <img src="/elephant-icon.png" alt="LearnSinhala" className="w-8 h-8 object-contain inline-block mr-1 align-middle" />
+            LearnSinhala
           </span>
         </div>
 
