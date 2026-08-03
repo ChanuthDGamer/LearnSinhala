@@ -1,3 +1,14 @@
 <svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="180" height="180" rx="36" fill="#FF3C00"/>
+  <!-- Terracotta rounded background matching brand primary hsl(14,70%,63%) -->
+  <rect width="180" height="180" rx="40" fill="#E07655"/>
+  <!-- Sinhala letter ස (sa) — first letter of සිංහල — in white -->
+  <text
+    x="90"
+    y="130"
+    text-anchor="middle"
+    font-family="'Noto Sans Sinhala', 'Iskoola Pota', serif"
+    font-size="108"
+    font-weight="700"
+    fill="#FFFFFF"
+  >ස</text>
 </svg>
