@@ -28,6 +28,13 @@ export function HomePage() {
     <PageWrapper>
       <div className="max-w-2xl mx-auto space-y-8">
 
+        {/* Brand header */}
+        <div className="text-center">
+          <span className="text-2xl font-bold text-primary tracking-tight">
+            🌏 LearnSinhala
+          </span>
+        </div>
+
         {/* Welcome header */}
         <header>
           <div className="flex items-center justify-between mb-1">
