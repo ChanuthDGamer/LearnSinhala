@@ -20,7 +20,7 @@ export function Sidebar() {
         <div className="p-6">
           <h1 className="text-2xl font-bold text-primary flex items-center gap-2">
             <span className="text-3xl">🌴</span>
-            Learn Sinhala
+            LearnSinhala
           </h1>
         </div>
         <nav className="flex-1 px-4 space-y-2 overflow-y-auto pb-4">
