@@ -3,6 +3,57 @@ import { useLearnState } from "@/hooks/use-learn-state";
 import { vowels, consonants, phrases, numbers } from "@/data/sinhala";
 import { motion } from "framer-motion";
 import { Flame, ArrowRight, BookOpen, Brain } from "lucide-react";
+
+function CircleProgress({
+  percent,
+  label,
+  sublabel,
+  icon: Icon,
+}: {
+  percent: number | null;
+  label: string;
+  sublabel: string;
+  icon: React.ElementType;
+}) {
+  const r = 36;
+  const circ = 2 * Math.PI * r;
+  const dash = percent !== null ? (percent / 100) * circ : 0;
+
+  return (
+    <div className="flex flex-col items-center gap-2 flex-1">
+      <div className="relative w-24 h-24">
+        <svg className="w-full h-full -rotate-90" viewBox="0 0 88 88">
+          {/* Track */}
+          <circle cx="44" cy="44" r={r} fill="none" strokeWidth="8" className="stroke-accent" />
+          {/* Fill */}
+          <motion.circle
+            cx="44" cy="44" r={r}
+            fill="none"
+            strokeWidth="8"
+            strokeLinecap="round"
+            className="stroke-primary"
+            strokeDasharray={circ}
+            initial={{ strokeDashoffset: circ }}
+            animate={{ strokeDashoffset: circ - dash }}
+            transition={{ duration: 1, ease: "easeOut" }}
+          />
+        </svg>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <span className="text-lg font-bold text-primary">
+            {percent !== null ? `${percent}%` : "—"}
+          </span>
+        </div>
+      </div>
+      <div className="text-center">
+        <div className="flex items-center justify-center gap-1 text-xs text-muted-foreground mb-0.5">
+          <Icon className="w-3.5 h-3.5" />
+          <span className="font-medium">{label}</span>
+        </div>
+        <p className="text-sm text-foreground font-semibold">{sublabel}</p>
+      </div>
+    </div>
+  );
+}
 import { Link } from "wouter";
 
 export function HomePage() {
@@ -73,53 +124,20 @@ export function HomePage() {
           <div className="z-10 relative space-y-6">
             <h2 className="text-xl font-bold text-foreground">Your Progress</h2>
 
-            {/* Two metrics side by side */}
-            <div className="grid grid-cols-2 gap-4">
-              {/* Words learned */}
-              <div className="bg-accent/50 rounded-2xl p-4 space-y-1">
-                <div className="flex items-center gap-1.5 text-muted-foreground text-xs font-medium">
-                  <BookOpen className="w-3.5 h-3.5" />
-                  Words Learned
-                </div>
-                <p className="text-2xl font-bold text-foreground">
-                  {totalLearned}
-                  <span className="text-sm font-normal text-muted-foreground ml-1">/ {totalItems}</span>
-                </p>
-                <div className="w-full bg-background rounded-full h-1.5 overflow-hidden mt-2">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: `${overallProgress}%` }}
-                    transition={{ duration: 1, ease: "easeOut" }}
-                    className="bg-primary h-full rounded-full"
-                  />
-                </div>
-              </div>
-
-              {/* Quiz accuracy */}
-              <div className="bg-accent/50 rounded-2xl p-4 space-y-1">
-                <div className="flex items-center gap-1.5 text-muted-foreground text-xs font-medium">
-                  <Brain className="w-3.5 h-3.5" />
-                  Quiz Accuracy
-                </div>
-                {quizAccuracy !== null ? (
-                  <p className="text-2xl font-bold text-foreground">
-                    {quizAccuracy}
-                    <span className="text-sm font-normal text-muted-foreground ml-0.5">%</span>
-                  </p>
-                ) : (
-                  <p className="text-sm text-muted-foreground pt-1">No quizzes yet</p>
-                )}
-                {quizAccuracy !== null && (
-                  <div className="w-full bg-background rounded-full h-1.5 overflow-hidden mt-2">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${quizAccuracy}%` }}
-                      transition={{ duration: 1, ease: "easeOut", delay: 0.15 }}
-                      className="bg-violet-500 h-full rounded-full"
-                    />
-                  </div>
-                )}
-              </div>
+            {/* Two circle metrics side by side */}
+            <div className="flex justify-around gap-4">
+              <CircleProgress
+                percent={overallProgress}
+                label="Words Learned"
+                sublabel={`${totalLearned} / ${totalItems}`}
+                icon={BookOpen}
+              />
+              <CircleProgress
+                percent={quizAccuracy}
+                label="Quiz Accuracy"
+                sublabel={quizAccuracy !== null ? `${totalCorrect} / ${totalAnswered} correct` : "No quizzes yet"}
+                icon={Brain}
+              />
             </div>
 
             {/* CTA */}
