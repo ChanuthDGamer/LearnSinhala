@@ -6,17 +6,20 @@ import { phrases, numbers } from "@/data/sinhala";
  * 1. Word dictionary seeded from the app's vocabulary/flashcard data
  *    plus common conversational words.
  * 2. Generic greedy phonetic mapping for unlisted lowercase words.
- * 3. Capitalized words not in the dictionary (likely proper nouns,
- *    e.g. "Chanuth") pass through unchanged.
+ * 3. Matching is case-sensitive: capitals select retroflex/alternate
+ *    letters (Sh → ෂ, D → ඩ, N → ණ, L → ළ). Capitalized words that
+ *    cannot be fully mapped (likely proper nouns, e.g. "Chanuth")
+ *    pass through unchanged.
  */
 
-/* Consonants, longest key first when matching */
+/* Consonants, longest key first when matching (case-sensitive) */
 const CONSONANTS: [string, string][] = [
   ["ksha", "ක්‍ෂ"],
   ["chha", "ඡ"],
   ["ndh", "ඳ"],
   ["tth", "ත්ත"],
   ["chh", "ඡ"],
+  ["Sh", "ෂ"],
   ["sh", "ශ"],
   ["th", "ත"],
   ["dh", "ධ"],
@@ -30,6 +33,9 @@ const CONSONANTS: [string, string][] = [
   ["ng", "ඟ"],
   ["nd", "ඳ"],
   ["mb", "ඹ"],
+  ["D", "ඩ"],
+  ["N", "ණ"],
+  ["L", "ළ"],
   ["k", "ක"],
   ["g", "ග"],
   ["j", "ජ"],
@@ -146,16 +152,15 @@ function phoneticWord(word: string): string | null {
   let out = "";
   let i = 0;
   let prevWasConsonant = false;
-  const lower = word.toLowerCase();
 
-  while (i < lower.length) {
+  while (i < word.length) {
     // try vowels first when at word start or after a vowel; after a
     // consonant, a vowel becomes a dependent sign
     let matched = false;
 
-    // consonant match (longest first)
+    // consonant match (longest first, case-sensitive)
     for (const [rom, sin] of CONSONANTS) {
-      if (lower.startsWith(rom, i)) {
+      if (word.startsWith(rom, i)) {
         if (prevWasConsonant) out += HAL; // previous consonant had no vowel
         out += sin;
         prevWasConsonant = true;
@@ -167,7 +172,7 @@ function phoneticWord(word: string): string | null {
     if (matched) continue;
 
     for (const [rom, indep, dep] of VOWELS) {
-      if (lower.startsWith(rom, i)) {
+      if (word.startsWith(rom, i)) {
         out += prevWasConsonant ? dep : indep;
         prevWasConsonant = false;
         i += rom.length;
@@ -193,9 +198,8 @@ export function transliterateWord(word: string): string {
   const dictHit = DICT.get(core.toLowerCase());
   if (dictHit) return lead + dictHit + trail;
 
-  // Capitalized unknown word → likely a proper noun, keep as typed
-  if (/^[A-Z]/.test(core)) return word;
-
+  // Case-sensitive phonetic conversion; unmappable words (e.g. proper
+  // nouns with capitals that have no mapping) pass through as typed
   const phonetic = phoneticWord(core);
   return phonetic ? lead + phonetic + trail : word;
 }
