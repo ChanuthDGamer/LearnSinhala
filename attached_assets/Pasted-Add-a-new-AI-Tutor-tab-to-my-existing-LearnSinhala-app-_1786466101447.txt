@@ -1,0 +1,330 @@
+Add a new **“AI Tutor”** tab to my existing LearnSinhala app.
+
+### IMPORTANT
+
+My app is currently simple, so **do not redesign or rewrite the existing features**.
+
+The existing app currently has:
+
+* **Translator**
+* **Learning**
+
+  * Vowels
+  * Consonants
+  * Phrases
+  * Numbers
+* About **200 Sinhala words/phrases** in the learning content
+* **Flashcards**
+* **Quiz**
+* A small **progress bar**
+
+I want the new AI Tutor to build on these existing features rather than creating a complicated new learning system.
+
+---
+
+## 1. Add an AI Tutor tab
+
+Add a new navigation tab:
+
+**🤖 AI Tutor**
+
+It should contain a simple, clean chat interface that matches the existing LearnSinhala design.
+
+The learner should be able to:
+
+* Send a message
+* Receive an AI response
+* Practice Sinhala conversation
+* Ask for translations
+* Ask for hints
+* See English explanations when needed
+
+Keep the interface simple and beginner-friendly.
+
+---
+
+## 2. Make the AI Tutor use my existing learning content
+
+This is VERY important.
+
+The chatbot should know about the Sinhala vocabulary and phrases that already exist in my LearnSinhala learning section.
+
+The chatbot should preferably use words and phrases that the learner has already been introduced to.
+
+For example, if the existing app teaches:
+
+* මම — I
+* ඔයා — you
+* ගෙදර — home
+* පාසල — school
+* වතුර — water
+* කෑම — food
+* ආයුබෝවන් — hello
+* කොහොමද? — how are you?
+
+the AI should use these words in beginner conversations.
+
+Do NOT have the chatbot immediately use advanced Sinhala vocabulary that isn't taught anywhere in the app.
+
+---
+
+## 3. Start at an appropriate beginner level
+
+Do not create five complicated levels yet.
+
+Start with three simple difficulty levels:
+
+### Beginner
+
+Use very common words from the existing LearnSinhala content.
+
+Example:
+
+AI:
+
+> ආයුබෝවන්! කොහොමද?
+
+Then provide:
+
+> Hello! How are you?
+
+### Basic
+
+Use several learned words together in longer sentences.
+
+### Challenge
+
+Use longer sentences and introduce a small amount of new vocabulary.
+
+The chatbot should gradually increase difficulty based on how well the learner responds.
+
+---
+
+## 4. Adapt difficulty during conversation
+
+The AI should observe the learner's responses.
+
+If the learner responds correctly several times, gradually make the questions harder.
+
+For example:
+
+**Easy:**
+
+> ඔයාගේ නම මොකක්ද?
+
+**Slightly harder:**
+
+> ඔයා පාසලට යනවාද?
+
+**More challenging:**
+
+> ඔයා පාසලේදී මොනවා කරන්න කැමතිද?
+
+If the learner repeatedly struggles, go back to simpler questions.
+
+The learner should NOT be forced to choose a level manually every time.
+
+---
+
+## 5. Connect the chatbot to the existing progress
+
+If the existing progress system already stores information about what the learner has completed, use that information.
+
+For example, if the learner has completed:
+
+* Vowels
+* Consonants
+* Phrases
+
+but hasn't learned much of the Numbers section, the chatbot should prioritize vocabulary from the completed sections.
+
+If the existing app does NOT currently store enough information to do this, do not rebuild the entire progress system.
+
+Instead, create the simplest reasonable way to determine what content is available to the learner.
+
+---
+
+## 6. Use flashcard/quiz performance if possible
+
+If the existing app already tracks quiz or flashcard results, use them.
+
+For example:
+
+If the learner repeatedly gets a word wrong in the quiz, the AI Tutor can naturally use that word during conversation.
+
+Example:
+
+> AI: ඔයාට වතුර ඕනද?
+
+Then if appropriate:
+
+> **වතුර** = water
+
+This makes the chatbot reinforce vocabulary that the learner is struggling with.
+
+If the current flashcard/quiz system does not store performance data, **do not rebuild it unnecessarily**. Just use the vocabulary available in the existing app.
+
+---
+
+## 7. Make corrections beginner-friendly
+
+If the learner makes a mistake, don't simply say:
+
+❌ Incorrect.
+
+Instead, respond naturally and briefly explain.
+
+Example:
+
+Learner:
+
+> මම පාසල ගියා.
+
+AI:
+
+> හොඳයි! 😊
+> You can say **මම පාසලට ගියා** for “I went to school.”
+>
+> **පාසලට** = to school
+>
+> Try again!
+
+Then continue the conversation.
+
+Do not correct every tiny mistake. Focus on mistakes that are useful for learning.
+
+---
+
+## 8. Translation assistance
+
+Add a simple:
+
+**Show Translation**
+
+option.
+
+When enabled, the AI can show:
+
+> **ඔයාගේ නම මොකක්ද?**
+> What is your name?
+
+When disabled, the AI should primarily communicate in Sinhala.
+
+For beginners, translation can be shown automatically when necessary.
+
+As the learner demonstrates improvement, reduce the amount of English assistance.
+
+---
+
+## 9. Hint button
+
+Add:
+
+**💡 Hint**
+
+If the learner doesn't know how to respond, the hint should use vocabulary from the existing LearnSinhala lessons.
+
+Example:
+
+AI:
+
+> ඔයාට මොන කෑමද කැමති?
+
+Learner:
+
+> 💡 Hint
+
+AI:
+
+> Think about foods you like. You can start with:
+>
+> **මම ______ කැමතියි.**
+
+---
+
+## 10. Conversation topics
+
+Initially keep the topics simple and connected to the existing vocabulary:
+
+* Greetings
+* Introducing yourself
+* Family
+* School
+* Numbers
+* Food
+* Home
+* Daily activities
+* Hobbies
+
+Do not create dozens of advanced topics yet.
+
+The goal is to make the chatbot useful with the **content already inside the app**.
+
+---
+
+## 11. Simple progress integration
+
+Do not create a complicated XP or ranking system.
+
+Instead, after a conversation, optionally show:
+
+**Conversation Practice**
+
+Words practiced: 8
+Questions answered: 5
+Correct responses: 4/5
+
+Then update the existing progress bar if the current architecture allows it.
+
+If modifying the progress bar would require major changes, leave the existing progress system alone.
+
+---
+
+## 12. AI behavior
+
+The AI should act like a friendly Sinhala tutor, not a generic chatbot.
+
+Its priorities should be:
+
+1. Help the learner communicate in Sinhala.
+2. Use vocabulary already taught by LearnSinhala whenever possible.
+3. Adjust difficulty based on the learner's responses.
+4. Explain mistakes simply.
+5. Encourage the learner.
+6. Gradually introduce new vocabulary.
+7. Keep conversations short and engaging for beginners.
+
+The AI should not overwhelm the learner with long explanations.
+
+---
+
+## 13. Technical implementation
+
+Before making changes, inspect my existing codebase.
+
+Identify:
+
+* Where the existing learning vocabulary is stored
+* How the learning sections work
+* How flashcards access vocabulary
+* How quizzes access vocabulary
+* How the progress bar currently works
+* What AI/API functionality is already available
+
+Reuse the existing data wherever possible.
+
+Do not duplicate the 200-word vocabulary database.
+
+If an AI API is needed, use environment variables/secrets for the API key. Never hard-code API keys into frontend code.
+
+Keep the AI functionality separate enough that it does not break the existing translator, learning, flashcards, quiz, or progress features.
+
+### Most important:
+
+Build a **simple functional AI Tutor first**.
+
+Do not add complicated user accounts, XP systems, five-level ranking systems, large databases, voice recognition, or other major features unless they are already supported by my current app.
+
+The goal of this update is simply:
+
+**Existing LearnSinhala content → AI Tutor → Adaptive Sinhala conversation practice.**
