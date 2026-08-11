@@ -4,6 +4,9 @@ import { useLearnState } from "@/hooks/use-learn-state";
 import { vowels, consonants, phrases, numbers } from "@/data/sinhala";
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, Lightbulb, Eye, EyeOff, RotateCcw, Bot } from "lucide-react";
+import { transliterateText } from "@/lib/transliterate";
+
+type TypingMode = "english" | "phonetic";
 
 /* ── Types ─────────────────────────────────────────── */
 type Role = "user" | "assistant";
@@ -57,7 +60,12 @@ export function AiTutorPage() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [showTranslation, setShowTranslation] = useState(true);
+  const [typingMode, setTypingMode] = useState<TypingMode>("english");
   const bottomRef = useRef<HTMLDivElement>(null);
+  // Raw romanized source of the input while in phonetic mode. The textarea
+  // displays the converted Sinhala, so we track what the user actually
+  // typed to keep converting correctly on every keystroke.
+  const rawInputRef = useRef("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const learnedSections = getLearnedSections(state);
@@ -89,6 +97,7 @@ export function AiTutorPage() {
 
       setMessages((prev) => [...prev, userMsg, pendingMsg]);
       setInput("");
+      rawInputRef.current = "";
       setLoading(true);
 
       // Build history (exclude welcome & pending)
@@ -171,14 +180,58 @@ export function AiTutorPage() {
   const resetChat = () => {
     setMessages([WELCOME]);
     setInput("");
+    rawInputRef.current = "";
     inputRef.current?.focus();
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
-      sendMessage(input);
+      handleSend();
     }
+  };
+
+  // In phonetic mode, convert the entire text (including the word
+  // currently being typed) to Sinhala live as the user types. Since the
+  // textarea shows converted text, edits are diffed against the previous
+  // display to update the underlying romanized buffer.
+  const handleInputChange = (value: string) => {
+    if (typingMode !== "phonetic") {
+      rawInputRef.current = value;
+      setInput(value);
+      return;
+    }
+    const prevDisplay = input;
+    let raw: string;
+    if (value.startsWith(prevDisplay)) {
+      // Text appended at the end (typical typing)
+      raw = rawInputRef.current + value.slice(prevDisplay.length);
+    } else if (prevDisplay.startsWith(value)) {
+      // Deletion at the end (backspace)
+      const removed = prevDisplay.length - value.length;
+      raw = rawInputRef.current.slice(
+        0,
+        Math.max(0, rawInputRef.current.length - removed),
+      );
+    } else {
+      // Mid-text edit or paste — treat the displayed text as the new source
+      // (already-Sinhala words pass through unchanged)
+      raw = value;
+    }
+    rawInputRef.current = raw;
+    setInput(transliterateText(raw, true));
+  };
+
+  const switchTypingMode = (mode: TypingMode) => {
+    setTypingMode(mode);
+    rawInputRef.current = input;
+    if (mode === "phonetic") setInput(transliterateText(input, true));
+  };
+
+  const handleSend = () => {
+    const text =
+      typingMode === "phonetic" ? transliterateText(input, true) : input;
+    sendMessage(text);
   };
 
   return (
@@ -262,6 +315,33 @@ export function AiTutorPage() {
 
         {/* Input area */}
         <div className="shrink-0 border-t border-border bg-card px-4 md:px-6 py-3">
+          <div className="flex items-center gap-1 max-w-3xl mx-auto mb-2">
+            <span className="text-xs text-muted-foreground mr-1">Typing:</span>
+            <div className="inline-flex rounded-full border border-border bg-background p-0.5">
+              <button
+                onClick={() => switchTypingMode("english")}
+                className={`text-xs px-3 py-1 rounded-full transition-colors ${
+                  typingMode === "english"
+                    ? "bg-primary text-primary-foreground"
+                    : "text-foreground/60 hover:bg-accent"
+                }`}
+                title="Type in English — no conversion"
+              >
+                🇺🇸 English
+              </button>
+              <button
+                onClick={() => switchTypingMode("phonetic")}
+                className={`text-xs px-3 py-1 rounded-full transition-colors ${
+                  typingMode === "phonetic"
+                    ? "bg-primary text-primary-foreground"
+                    : "text-foreground/60 hover:bg-accent"
+                }`}
+                title="Type romanized Sinhala — converts to Sinhala script as you type"
+              >
+                🇱🇰 Phonetic Sinhala
+              </button>
+            </div>
+          </div>
           <div className="flex items-end gap-2 max-w-3xl mx-auto">
             <button
               onClick={sendHint}
@@ -277,10 +357,14 @@ export function AiTutorPage() {
               <textarea
                 ref={inputRef}
                 value={input}
-                onChange={(e) => setInput(e.target.value)}
+                onChange={(e) => handleInputChange(e.target.value)}
                 onKeyDown={handleKeyDown}
                 disabled={loading}
-                placeholder="Type in English or Sinhala…"
+                placeholder={
+                  typingMode === "phonetic"
+                    ? "Type phonetically — e.g. mama hondin…"
+                    : "Type in English or Sinhala…"
+                }
                 rows={1}
                 className="w-full resize-none rounded-2xl border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-50 max-h-32 overflow-y-auto"
                 style={{ lineHeight: "1.5" }}
@@ -293,7 +377,7 @@ export function AiTutorPage() {
             </div>
 
             <button
-              onClick={() => sendMessage(input)}
+              onClick={handleSend}
               disabled={loading || !input.trim()}
               className="shrink-0 w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center hover:bg-primary/90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
