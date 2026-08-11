@@ -1,0 +1,109 @@
+I want to make two related changes to the LearnSinhala app: combine the Quiz and Flashcards into a new Practice tab, and add Quiz Accuracy to the existing progress section on the Home page.
+
+1. Navigation
+
+Change the main navigation from:
+
+Home | Translator | Learning | Quiz | Flashcards | AI Tutor
+
+to:
+
+Home | Translator | Learning | Practice | AI Tutor
+
+Remove Quiz and Flashcards as separate navigation tabs.
+
+2. New Practice tab
+
+Create a new Practice page that serves as the central place for reviewing and testing Sinhala.
+
+Keep the design very clean and minimal.
+
+At the top:
+
+Practice
+Strengthen your Sinhala
+
+Then show two large, vertically stacked cards:
+
+🃏 Flashcards
+
+Description: Review Sinhala words
+
+Clicking this card should open the existing Flashcards experience.
+
+🧠 Quiz
+
+Description: Test your Sinhala knowledge
+
+Clicking this card should open the existing Quiz experience.
+
+The layout should be:
+
+Practice
+↓
+[ 🃏 Flashcards ]
+[ Review Sinhala words ]
+
+↓
+[ 🧠 Quiz ]
+[ Test your Sinhala knowledge ]
+
+Do NOT add Quick Practice, Progress Check, streaks, or other extra sections to the Practice page. I want it to stay simple and uncluttered.
+
+3. Preserve existing functionality
+
+Do not remove or rewrite the existing Flashcards or Quiz functionality.
+
+Move/reorganize the existing experiences so they are accessed through the new Practice tab.
+
+All existing quiz questions, scoring, flashcard behavior, vocabulary, animations, buttons, and functionality should continue working exactly as they currently do.
+
+4. Add Quiz Accuracy to Home
+
+The Home page already has a Learning Progress section that shows the user's progress through the learning content.
+
+Keep that existing section.
+
+Add a separate Quiz Accuracy metric to the same overall progress area.
+
+For example:
+
+Your Progress
+
+📚 Words Learned
+42 / 200
+
+🧠 Quiz Accuracy
+84%
+
+The Quiz Accuracy should be calculated from the user's actual quiz results.
+
+Use:
+
+Quiz Accuracy = correct answers ÷ total answered questions × 100
+
+For example, if the user has answered 42 questions and 35 were correct:
+
+35 ÷ 42 × 100 = 83.3%, so display 83%.
+
+Make sure the accuracy updates automatically after the user completes quiz questions.
+
+If the user has never taken a quiz, do not display a misleading 0%. Instead, show something like:
+
+🧠 Quiz Accuracy
+Not started
+
+or
+
+No quizzes yet
+
+5. Important design requirements
+Keep the existing LearnSinhala visual style.
+Keep the Home page clean.
+Do not duplicate the same progress information in multiple places.
+Practice should contain ONLY Flashcards and Quiz for now.
+Make the Practice cards responsive on mobile and desktop.
+Do not change the existing Learning Progress calculation.
+Do not change the existing quiz or flashcard logic unless necessary to connect the new navigation and Quiz Accuracy metric.
+
+Before making changes, inspect the existing navigation, Home progress component, Quiz system, and Flashcards system so the new Practice page reuses the existing functionality rather than rebuilding it unnecessarily.

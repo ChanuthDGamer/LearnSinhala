@@ -9,6 +9,7 @@ import { FlashcardsPage } from '@/pages/Flashcards';
 import { QuizPage } from '@/pages/Quiz';
 import { TranslatorPage } from '@/pages/Translator';
 import { LearningPage } from '@/pages/Learning';
+import { PracticePage } from '@/pages/Practice';
 import { AiTutorPage } from '@/pages/AiTutor';
 
 function Router() {
@@ -21,6 +22,7 @@ function Router() {
       <Route path="/consonants" component={ConsonantsPage} />
       <Route path="/phrases" component={PhrasesPage} />
       <Route path="/numbers" component={NumbersPage} />
+      <Route path="/practice" component={PracticePage} />
       <Route path="/flashcards" component={FlashcardsPage} />
       <Route path="/quiz" component={QuizPage} />
       <Route path="/ai-tutor" component={AiTutorPage} />

@@ -1,13 +1,12 @@
 import { Link, useLocation } from "wouter";
-import { Home, GraduationCap, Layers, Trophy, Languages, Bot } from "lucide-react";
+import { Home, GraduationCap, Dumbbell, Languages, Bot } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { href: "/", label: "Home", icon: Home },
   { href: "/translator", label: "Translator", icon: Languages },
   { href: "/learning", label: "Learning", icon: GraduationCap },
-  { href: "/flashcards", label: "Flashcards", icon: Layers },
-  { href: "/quiz", label: "Quiz", icon: Trophy },
+  { href: "/practice", label: "Practice", icon: Dumbbell },
   { href: "/ai-tutor", label: "AI Tutor", icon: Bot },
 ];
 

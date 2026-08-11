@@ -2,7 +2,7 @@ import { PageWrapper } from "@/components/PageWrapper";
 import { useLearnState } from "@/hooks/use-learn-state";
 import { vowels, consonants, phrases, numbers } from "@/data/sinhala";
 import { motion } from "framer-motion";
-import { Flame, ArrowRight } from "lucide-react";
+import { Flame, ArrowRight, BookOpen, Brain } from "lucide-react";
 import { Link } from "wouter";
 
 export function HomePage() {
@@ -17,6 +17,12 @@ export function HomePage() {
     state.learnedNumbers.length;
   const overallProgress = Math.round((totalLearned / totalItems) * 100) || 0;
   const hasProgress = totalLearned > 0;
+
+  // Quiz accuracy across all attempts
+  const totalCorrect = state.quizScores.reduce((sum, s) => sum + s.score, 0);
+  const totalAnswered = state.quizScores.reduce((sum, s) => sum + s.total, 0);
+  const quizAccuracy =
+    totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : null;
 
   const today = new Date().toLocaleDateString("en-US", {
     weekday: "long",
@@ -64,39 +70,65 @@ export function HomePage() {
         <section className="bg-card rounded-3xl p-6 md:p-8 shadow-sm border border-border relative overflow-hidden">
           <div className="absolute top-0 right-0 w-56 h-56 bg-primary/5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none" />
 
-          <div className="flex flex-col md:flex-row items-center gap-8 z-10 relative">
-            {/* Circle */}
-            <div className="w-28 h-28 rounded-full border-8 border-accent flex items-center justify-center shrink-0">
-              <span className="text-2xl font-bold text-primary">{overallProgress}%</span>
-            </div>
+          <div className="z-10 relative space-y-6">
+            <h2 className="text-xl font-bold text-foreground">Your Progress</h2>
 
-            {/* Text + bar + button */}
-            <div className="flex-1 w-full space-y-4">
-              <div>
-                <h2 className="text-xl font-bold text-foreground mb-0.5">Your Progress</h2>
-                <p className="text-sm text-muted-foreground">
-                  {hasProgress
-                    ? `You've mastered ${totalLearned} of ${totalItems} items.`
-                    : "You haven't started yet — let's change that!"}
-                </p>
-              </div>
-
-              <div className="w-full bg-accent rounded-full h-3 overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: `${overallProgress}%` }}
-                  transition={{ duration: 1, ease: "easeOut" }}
-                  className="bg-primary h-full rounded-full"
-                />
-              </div>
-
-              <Link href="/learning">
-                <div className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-full font-semibold cursor-pointer hover:bg-primary/90 transition-colors text-sm">
-                  {hasProgress ? "Continue Learning" : "Start Learning"}
-                  <ArrowRight className="w-4 h-4" />
+            {/* Two metrics side by side */}
+            <div className="grid grid-cols-2 gap-4">
+              {/* Words learned */}
+              <div className="bg-accent/50 rounded-2xl p-4 space-y-1">
+                <div className="flex items-center gap-1.5 text-muted-foreground text-xs font-medium">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  Words Learned
                 </div>
-              </Link>
+                <p className="text-2xl font-bold text-foreground">
+                  {totalLearned}
+                  <span className="text-sm font-normal text-muted-foreground ml-1">/ {totalItems}</span>
+                </p>
+                <div className="w-full bg-background rounded-full h-1.5 overflow-hidden mt-2">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: `${overallProgress}%` }}
+                    transition={{ duration: 1, ease: "easeOut" }}
+                    className="bg-primary h-full rounded-full"
+                  />
+                </div>
+              </div>
+
+              {/* Quiz accuracy */}
+              <div className="bg-accent/50 rounded-2xl p-4 space-y-1">
+                <div className="flex items-center gap-1.5 text-muted-foreground text-xs font-medium">
+                  <Brain className="w-3.5 h-3.5" />
+                  Quiz Accuracy
+                </div>
+                {quizAccuracy !== null ? (
+                  <p className="text-2xl font-bold text-foreground">
+                    {quizAccuracy}
+                    <span className="text-sm font-normal text-muted-foreground ml-0.5">%</span>
+                  </p>
+                ) : (
+                  <p className="text-sm text-muted-foreground pt-1">No quizzes yet</p>
+                )}
+                {quizAccuracy !== null && (
+                  <div className="w-full bg-background rounded-full h-1.5 overflow-hidden mt-2">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={{ width: `${quizAccuracy}%` }}
+                      transition={{ duration: 1, ease: "easeOut", delay: 0.15 }}
+                      className="bg-violet-500 h-full rounded-full"
+                    />
+                  </div>
+                )}
+              </div>
             </div>
+
+            {/* CTA */}
+            <Link href="/learning">
+              <div className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-full font-semibold cursor-pointer hover:bg-primary/90 transition-colors text-sm">
+                {hasProgress ? "Continue Learning" : "Start Learning"}
+                <ArrowRight className="w-4 h-4" />
+              </div>
+            </Link>
           </div>
         </section>
       </div>
