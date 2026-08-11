@@ -5,6 +5,7 @@ import { vowels, consonants, phrases, numbers } from "@/data/sinhala";
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, Lightbulb, Eye, EyeOff, RotateCcw, Bot } from "lucide-react";
 import { transliterateText } from "@/lib/transliterate";
+import { PhoneticGuideButton, PhoneticGuideTip } from "@/components/PhoneticGuide";
 
 type TypingMode = "english" | "phonetic";
 
@@ -315,8 +316,8 @@ export function AiTutorPage() {
 
         {/* Input area */}
         <div className="shrink-0 border-t border-border bg-card px-4 md:px-6 py-3">
-          <div className="flex items-center gap-1 max-w-3xl mx-auto mb-2">
-            <span className="text-xs text-muted-foreground mr-1">Typing:</span>
+          <div className="flex items-center gap-2 max-w-3xl mx-auto mb-2">
+            <span className="text-xs text-muted-foreground">Typing:</span>
             <div className="inline-flex rounded-full border border-border bg-background p-0.5">
               <button
                 onClick={() => switchTypingMode("english")}
@@ -341,6 +342,9 @@ export function AiTutorPage() {
                 🇱🇰 Phonetic Sinhala
               </button>
             </div>
+            {typingMode === "phonetic" && (
+              <PhoneticGuideButton className="ml-1" />
+            )}
           </div>
           <div className="flex items-end gap-2 max-w-3xl mx-auto">
             <button
@@ -384,9 +388,17 @@ export function AiTutorPage() {
               <Send className="w-4 h-4" />
             </button>
           </div>
-          <p className="text-center text-xs text-muted-foreground mt-2">
-            Press Enter to send · Shift+Enter for new line
-          </p>
+          <div className="mt-2 flex items-center justify-center gap-3">
+            <p className="text-xs text-muted-foreground">
+              Press Enter to send · Shift+Enter for new line
+            </p>
+            {typingMode === "phonetic" && (
+              <>
+                <span className="text-muted-foreground/40 text-xs">·</span>
+                <PhoneticGuideTip />
+              </>
+            )}
+          </div>
         </div>
       </div>
     </PageWrapper>
