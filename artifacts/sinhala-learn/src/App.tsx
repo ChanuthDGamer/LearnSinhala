@@ -9,6 +9,7 @@ import { FlashcardsPage } from '@/pages/Flashcards';
 import { QuizPage } from '@/pages/Quiz';
 import { TranslatorPage } from '@/pages/Translator';
 import { LearningPage } from '@/pages/Learning';
+import { AiTutorPage } from '@/pages/AiTutor';
 
 function Router() {
   return (
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/numbers" component={NumbersPage} />
       <Route path="/flashcards" component={FlashcardsPage} />
       <Route path="/quiz" component={QuizPage} />
+      <Route path="/ai-tutor" component={AiTutorPage} />
       {/* Fallback to Home if not found */}
       <Route component={HomePage} />
     </Switch>

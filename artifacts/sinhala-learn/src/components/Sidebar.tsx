@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Home, GraduationCap, Layers, Trophy, Languages } from "lucide-react";
+import { Home, GraduationCap, Layers, Trophy, Languages, Bot } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { href: "/learning", label: "Learning", icon: GraduationCap },
   { href: "/flashcards", label: "Flashcards", icon: Layers },
   { href: "/quiz", label: "Quiz", icon: Trophy },
+  { href: "/ai-tutor", label: "AI Tutor", icon: Bot },
 ];
 
 export function Sidebar() {
