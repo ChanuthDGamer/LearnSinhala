@@ -33,6 +33,7 @@ const CONSONANTS: [string, string][] = [
   ["ng", "ඟ"],
   ["nd", "ඳ"],
   ["mb", "ඹ"],
+  ["Dha", "ඪ"],
   ["D", "ඩ"],
   ["N", "ණ"],
   ["L", "ළ"],
