@@ -1,0 +1,134 @@
+Add a **typing-mode toggle** to the AI Tutor's message input.
+
+I want ONLY two modes:
+
+### 🇺🇸 English
+
+When English mode is selected, the text input behaves normally.
+
+For example, the user types:
+
+`hello how are you`
+
+The input displays:
+
+`hello how are you`
+
+Nothing should be converted.
+
+### 🇱🇰 Phonetic Sinhala
+
+When Phonetic Sinhala mode is selected, the user should be able to type Sinhala **using English letters**, and the text should automatically convert into Sinhala script as they type.
+
+For example:
+
+User types:
+
+`mama hondin`
+
+The input should display:
+
+`මම හොඳින්`
+
+User types:
+
+`kohomada`
+
+The input should display:
+
+`කොහොමද`
+
+User types:
+
+`mage nama Chanuth`
+
+The input should display:
+
+`මගේ නම Chanuth`
+
+User types:
+
+`mama gedara yanawa`
+
+The input should display:
+
+`මම ගෙදර යනවා`
+
+The user should NOT need a Sinhala keyboard.
+
+### Mode switch
+
+Place a simple toggle/dropdown next to or above the message input:
+
+**🇱🇰 Phonetic Sinhala | 🇺🇸 English**
+
+When the user switches to English:
+
+* Stop transliteration completely.
+* Allow normal English typing.
+
+When the user switches to Phonetic Sinhala:
+
+* Convert English-letter input into Sinhala script in real time.
+
+### Important behavior
+
+The conversion should happen **inside the text input before the message is sent**.
+
+The AI should receive the converted Sinhala text, not the original English-letter phonetic text.
+
+For example:
+
+User types:
+`mama gedara yanawa`
+
+Input displays:
+`මම ගෙදර යනවා`
+
+User presses Send.
+
+AI receives:
+`මම ගෙදර යනවා`
+
+### Transliteration quality
+
+Use the existing Sinhala vocabulary in LearnSinhala as much as possible to improve conversion accuracy.
+
+The transliteration system should support common Sinhala phonetic typing patterns rather than requiring one exact spelling.
+
+For example, users may type:
+
+`mama` → `මම`
+
+`mage` → `මගේ`
+
+`mata` → `මට`
+
+`oyata` → `ඔයාට`
+
+`kohomada` → `කොහොමද`
+
+`hondin` → `හොඳින්`
+
+`gedara` → `ගෙදර`
+
+`yanawa` → `යනවා`
+
+The system should handle common variations in capitalization and spelling where reasonably possible.
+
+### Do NOT do these things
+
+Do not:
+
+* Add a full Sinhala virtual keyboard.
+* Add a separate response-language selector.
+* Change how the AI responds.
+* Add a complicated language-level system.
+* Redesign the existing app.
+* Modify the Translator, Learning, Flashcards, Quiz, or Progress features.
+
+This request is ONLY for the AI Tutor's text input.
+
+Before implementing it, inspect the existing AI Tutor code and integrate the toggle into the current message input rather than creating an entirely new chat interface.
+
+Make sure the English mode continues to work normally and the phonetic Sinhala mode converts text correctly in real time.
